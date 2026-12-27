@@ -816,35 +816,3 @@ footer {
 #logoutBtn:hover {
     background: #b91c1c;
 }
-
-/* Product Details Responsive Design */
-@media (max-width: 600px) {
-
-    .product-details-container {
-        flex-direction: column;
-        padding: 15px;
-    }
-
-    .product-details-image img {
-        width: 100%;
-        height: auto;
-    }
-
-    .product-details-info {
-        text-align: center;
-    }
-
-    /* Cart Responsive Design */
-    #cart {
-        padding: 15px;
-    }
-
-    #cartItems {
-        overflow-x: auto;
-    }
-
-    /* Buttons */
-    button {
-        max-width: 100%;
-    }
-}
