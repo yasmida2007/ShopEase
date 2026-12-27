@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">ShopEase.</h2>
+
+            <ul class="nav-links">
+                <li><a href="#account" id="accountNavLink">Login / Register</a></li>
+<li><a href="#account" id="myAccountNavLink" style="display:none;">My Account</a></li>
+<li><a href="#" id="navLogoutLink" style="display:none;">Logout</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#cart">Cart</a></li>
+                <li><a href="#my-orders">My Orders</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <a href="#cart" class="cart-link">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Account Section - First on the Website -->
+        <section class="auth-wrapper" id="account">
+
+            <div class="auth-heading">
+                <span class="tagline">YOUR SHOPPING JOURNEY STARTS HERE</span>
+                <h1>Welcome to ShopEase</h1>
+                <p>Create an account or log in to continue shopping.</p>
+            </div>
+
+
+            <div class="auth-container">
+
+                <!-- Registration -->
+                <section class="register-section" id="register">
+                    <h2>Create an Account</h2>
+                    <p class="auth-description">New to ShopEase? Join us today.</p>
+
+                    <form id="registerForm">
+                        <input type="text" id="registerName"
+                            placeholder="Enter your name" required>
+
+                        <input type="email" id="registerEmail"
+                            placeholder="Enter your email" required>
+
+                        <input type="password" id="registerPassword"
+                            placeholder="Create password" required>
+
+                        <button type="submit">Create Account</button>
+                        <p id="registerMessage"></p>
+                    </form>
+                </section>
+
+                <!-- Login -->
+                <section class="login-section" id="login">
+                    <h2>Welcome Back</h2>
+                    <p class="auth-description">Already have an account? Log in.</p>
+
+                    <form id="loginForm">
+                        <input type="email" id="loginEmail"
+                            placeholder="Enter your email" required>
+
+                        <input type="password" id="loginPassword"
+                            placeholder="Enter your password" required>
+
+                        <button type="submit">Login</button>
+                        <p id="loginMessage"></p>
+                    </form>
+                </section>
+
+            </div>
+            <div id="userWelcome" style="display:none; text-align:center;">
+    <h2 id="welcomeMessage"></h2>
+    <button id="logoutBtn">Logout</button>
+</div>
+        </section>
+
+        <!-- Home Section -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <span class="tagline">WELCOME TO SHOPEASE</span>
+
+                <h1>Upgrade Your Style.<br>Elevate Your Lifestyle.</h1>
+
+                <p>
+                    Discover quality products, exclusive collections
+                    and amazing deals — all in one place.
+                </p>
+
+                <a href="#shop" class="shop-btn">Explore Collection</a>
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+                    alt="Modern shopping store">
+            </div>
+
+        </section>
+
+        <!-- Products Section -->
+        <section class="shop-section" id="shop">
+
+            <h2>Our Products</h2>
+            <p class="section-description">
+                Explore our latest collection
+            </p>
+
+            <div class="filter-section">
+                <input type="text" id="searchInput"
+                    placeholder="Search products...">
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Footwear">Footwear</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Electronics">Electronics</option>
+                </select>
+            </div>
+
+            <!-- Products loaded from MongoDB -->
+            <div class="product-container" id="product-container">
+            </div>
+
+        </section>
+
+        <!-- Product Details Section -->
+<section class="product-details-section" id="product-details" style="display:none;">
+
+    <button id="backToShopBtn">← Back to Shop</button>
+
+    <div class="product-details-container">
+
+        <div class="product-details-image">
+            <img id="detailImage" src="" alt="Product Image">
+        </div>
+
+        <div class="product-details-info">
+            <h2 id="detailName"></h2>
+            <h3>₹<span id="detailPrice"></span></h3>
+            <p id="detailDescription"></p>
+
+            <button id="detailAddToCartBtn">Add to Cart</button>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- Shopping Cart -->
+        <section class="cart-section" id="cart">
+
+            <h2>My Shopping Cart</h2>
+
+            <div id="cartItems">
+                <p>Your cart is empty.</p>
+            </div>
+
+            <div class="cart-total">
+                <h3>Total: ₹<span id="totalPrice">0</span></h3>
+            </div>
+
+            <div class="checkout-section">
+                <button id="checkoutBtn">Proceed to Checkout</button>
+                <p id="orderMessage"></p>
+            </div>
+
+        </section>
+
+        <!-- My Orders -->
+        <section class="my-orders-section" id="my-orders">
+
+            <h2>My Orders</h2>
+
+            <p class="section-description">
+                Track and view your previous orders.
+            </p>
+
+            <button id="loadOrdersBtn">View My Orders</button>
+
+            <div id="ordersContainer">
+                <p>Click View My Orders to see your orders.</p>
+            </div>
+
+        </section>
+
+        <!-- About -->
+        <section class="about-section" id="about">
+            <h2>About ShopEase</h2>
+            <p>
+                ShopEase makes online shopping simple and enjoyable.
+                Discover quality products at affordable prices.
+            </p>
+        </section>
+
+        <!-- Contact -->
+        <section class="contact-section" id="contact">
+            <h2>Contact Us</h2>
+            <p>Email: support@shopease.com</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+
+</body>
+</html>
